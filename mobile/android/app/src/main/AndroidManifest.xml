@@ -135,6 +135,24 @@
           android:host="my.immich.app"
           android:pathPrefix="/photos/" />
       </intent-filter>
+
+      <!-- Generic (non-verified) https intent-filter for instance-host deep links -->
+      <!--
+        This intent-filter allows the app to receive HTTPS links from arbitrary
+        instance domains without requiring those domains to be declared in the
+        APK. WARNING: Because these are not verified via Digital Asset Links,
+        browsers may show an "Open with" chooser and the link handling is not
+        protected by Android's autoVerify guarantees. See docs/instance-app-links.md
+        for security guidance and instructions for instance owners to opt-in by
+        hosting assetlinks.json.
+      -->
+      <intent-filter android:label="Instance deep links - non-verified">
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <!-- Scheme-only https filter: matches any host but does NOT trigger autoVerify -->
+        <data android:scheme="https" />
+      </intent-filter>
     </activity>
 
 
